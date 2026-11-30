@@ -13,6 +13,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "data"))
 from products_ko import CATEGORIES, INDUSTRIES  # noqa: E402
 
+CIMG = {'saehan': 'line-1.jpg', 'dow': 'drums.jpg', 'carbon': 'warehouse-2.jpg', 'afcona': 'lab.jpg', 'polybutene': 'aerial-1.jpg', 'chemicals': 'warehouse-1.jpg'}
+
 OUT = os.path.join(ROOT, "site")
 E = html.escape
 
@@ -80,7 +82,7 @@ def page(fname, title, body, desc, active=None):
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="logo" href="index.html" aria-label="새한실리켐 홈"><span class="mark">S</span><span><b>새한실리켐</b><small>SAEHAN SILICHEM</small></span></a>
+    <a class="logo" href="index.html" aria-label="새한실리켐 홈"><img src="assets/img/logo-saehan.png" alt="새한실리켐(주) Since 1973" width="185" height="32"></a>
     <button class="menu" aria-label="메뉴 열기" aria-expanded="false" onclick="document.body.classList.toggle('open');this.setAttribute('aria-expanded',document.body.classList.contains('open'))">메뉴</button>
     <nav class="nav">{nav}<span class="lang"><a href="index.html" class="on">KR</a><a href="#" title="준비 중">EN</a><a href="#" title="준비 중">中文</a></span></nav>
   </div>
@@ -109,11 +111,11 @@ def cta():
 
 def index():
     cats = "".join(
-        f'<a class="card" href="products-{c["slug"]}.html"><span class="tag">{E(c["group"])}</span><h3>{E(c["name"])}</h3><p>{E(c["summary"])}</p><span class="more">제품 보기 →</span></a>'
+        f'<a class="card" href="products-{c["slug"]}.html"><img class="cimg" src="assets/img/{CIMG[c["slug"]]}" alt="" loading="lazy"><span class="tag">{E(c["group"])}</span><h3>{E(c["name"])}</h3><p>{E(c["summary"])}</p><span class="more">제품 보기 →</span></a>'
         for c in CATEGORIES
     )
     body = f"""
-<section class="hero"><div class="wrap">
+<section class="hero" style="background-image:var(--shade),url(assets/img/aerial-main.jpg)"><div class="wrap">
   <p class="eyebrow">Since 1973 · Chemical Distributor & Manufacturer</p>
   <h1>50년 넘게 쌓은 신뢰로<br>산업 현장에 꼭 맞는 화학 원료를 공급합니다</h1>
   <p class="lead">새한실리켐은 다우 실리콘, 비를라 카본블랙, 아프코나, DL케미칼 폴리부텐의 국내 대리점이자, 실리콘 소포제와 이형제를 직접 만드는 제조사입니다.</p>
@@ -128,12 +130,39 @@ def index():
 </div></section>
 
 <section class="sec"><div class="wrap">
+  <p class="eyebrow">Why Saehan</p>
   <h2 class="h">새한이 잘하는 일</h2>
-  <div class="g3">
-    <div class="feat"><h3>글로벌 브랜드 대리점</h3><p>1996년 다우코닝을 시작으로 비를라 카본, 아프코나, DL케미칼과 오랜 기간 대리점 관계를 이어 오고 있습니다.</p></div>
-    <div class="feat"><h3>직접 만드는 소포제·이형제</h3><p>시화 공장에서 럭키·SHA 소포제와 이형제를 생산합니다. 고객 공정에 맞춘 배합과 1kg 소량 포장도 가능합니다.</p></div>
-    <div class="feat"><h3>재고와 빠른 납기</h3><p>시화 공장 옆 물류센터와 위험물 창고에 상시 재고를 두고 빠르게 납품합니다.</p></div>
+  <div class="split">
+    <figure class="ph"><img src="assets/img/aerial-2.jpg" alt="시화국가산업단지에 있는 새한실리켐 공장과 물류센터 항공 사진" loading="lazy"></figure>
+    <div class="splittxt">
+      <h3>시화 공장과 물류센터</h3>
+      <p>시화국가산업단지에 생산 공장과 대형 물류센터, 위험물 창고를 함께 두고 있습니다. 상시 재고를 확보해 주문부터 납품까지 빠르게 처리합니다.</p>
+      <ul class="ticks"><li>제조·보관·출고를 한곳에서</li><li>위험물·유독물 취급 등록 창고</li><li>소량(1kg)부터 벌크(1톤 IBC)까지</li></ul>
+    </div>
   </div>
+  <div class="split rev">
+    <figure class="ph"><img src="assets/img/line-1.jpg" alt="새한실리켐 생산 설비" loading="lazy"></figure>
+    <div class="splittxt">
+      <h3>직접 만드는 소포제·이형제</h3>
+      <p>럭키·SHA 실리콘 소포제와 비실리콘 소포제, 이형·광택제를 직접 생산합니다. 식품첨가물 제조업 등록으로 두부 등 식품 공정용 소포제도 만듭니다.</p>
+      <ul class="ticks"><li>고객 공정에 맞춘 배합</li><li>2009년 실리콘·안료 기술연구소 설립</li><li>ISO 9001·14001 인증</li></ul>
+    </div>
+  </div>
+  <div class="split">
+    <figure class="ph"><img src="assets/img/drums.jpg" alt="물류센터에 보관 중인 다우 실리콘 드럼" loading="lazy"></figure>
+    <div class="splittxt">
+      <h3>글로벌 브랜드 대리점</h3>
+      <p>1996년 다우코닝(현 다우)을 시작으로 비를라 카본, 아프코나, DL케미칼과 오랜 기간 대리점 관계를 이어 오고 있습니다. 제조사 기술 자료와 국내 재고를 함께 제공합니다.</p>
+      <div class="logos"><img src="assets/img/logo-dow.png" alt="Dow"><img src="assets/img/logo-carbon.png" alt="Birla Carbon"><span class="txtlogo">AFCONA</span><span class="txtlogo">DL CHEMICAL</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="gallery"><div class="gtrack">
+  <figure><img src="assets/img/aerial-1.jpg" alt="공장 전경" loading="lazy"><figcaption>시화 공장 전경</figcaption></figure>
+  <figure><img src="assets/img/warehouse-1.jpg" alt="물류센터 내부" loading="lazy"><figcaption>물류센터</figcaption></figure>
+  <figure><img src="assets/img/line-2.jpg" alt="소포장 생산 라인" loading="lazy"><figcaption>소포장 생산 라인</figcaption></figure>
+  <figure><img src="assets/img/warehouse-2.jpg" alt="랙 창고" loading="lazy"><figcaption>상시 재고</figcaption></figure>
 </div></section>
 
 <section class="sec alt"><div class="wrap">
@@ -151,13 +180,22 @@ def about():
         f'<li><b>{y}</b><div>{"".join(f"<p>{E(x)}</p>" for x in items)}</div></li>' for y, items in HISTORY
     )
     body = f"""
-<section class="phead"><div class="wrap"><p class="eyebrow">About</p><h1>회사소개</h1></div></section>
+<section class="phead" style="background-image:var(--shade),url(assets/img/aerial-2.jpg)"><div class="wrap"><p class="eyebrow">About</p><h1>회사소개</h1></div></section>
 <section class="sec"><div class="wrap narrow">
   <h2 class="h">인사말</h2>
   <p>새한실리켐은 1973년 새한화공약품상사로 시작해 50년 넘게 산업 현장에 화학 원료를 공급해 온 종합 화학제품 기업입니다.</p>
   <p>실리콘, 카본블랙, 도료 첨가제, 폴리부텐 등 세계적인 제품의 대리점권을 갖추고 있으며, 실리콘 소포제와 이형제를 직접 생산합니다. 식품첨가물 제조업 등록과 위험물 창고를 갖춰 식품, 화학, 고무, 도료, 섬유, 화장품 등 다양한 산업의 고객과 함께하고 있습니다.</p>
   <p>품질과 가격, 그리고 서비스에서 누구에게도 뒤지지 않겠다는 마음으로 다음 50년도 고객과 함께 성장하겠습니다.</p>
   <p class="sign">새한실리켐 임직원 일동</p>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2 class="h">시설</h2>
+  <div class="pgrid">
+    <figure><img src="assets/img/aerial-main.jpg" alt="공장·물류센터 항공 사진" loading="lazy"><figcaption>시화 공장·물류센터 전경</figcaption></figure>
+    <figure><img src="assets/img/line-1.jpg" alt="생산 설비" loading="lazy"><figcaption>생산 설비</figcaption></figure>
+    <figure><img src="assets/img/warehouse-1.jpg" alt="물류센터" loading="lazy"><figcaption>물류센터</figcaption></figure>
+    <figure><img src="assets/img/drums.jpg" alt="드럼 보관" loading="lazy"><figcaption>위험물·드럼 보관</figcaption></figure>
+  </div>
 </div></section>
 <section class="sec alt"><div class="wrap narrow">
   <h2 class="h">연혁</h2>
@@ -188,7 +226,7 @@ def category(c):
         f'<a href="products-{x["slug"]}.html"{" class=on" if x is c else ""}>{E(x["name"])}</a>' for x in CATEGORIES
     )
     body = f"""
-<section class="phead"><div class="wrap"><p class="eyebrow">{E(c["group"])}</p><h1>{E(c["name"])}</h1><p class="lead">{E(c["summary"])}</p></div></section>
+<section class="phead" style="background-image:var(--shade),url(assets/img/{CIMG[c['slug']]})"><div class="wrap"><p class="eyebrow">{E(c["group"])}</p><h1>{E(c["name"])}</h1><p class="lead">{E(c["summary"])}</p></div></section>
 <nav class="subnav"><div class="wrap">{tabs}</div></nav>
 <section class="sec"><div class="wrap">
 {intro}
@@ -202,11 +240,11 @@ def category(c):
 
 def products():
     cats = "".join(
-        f'<a class="card" href="products-{c["slug"]}.html"><span class="tag">{E(c["group"])}</span><h3>{E(c["name"])}</h3><p>{E(c["summary"])}</p><span class="more">{sum(len(t["rows"]) for t in c["tables"])}개 품목 →</span></a>'
+        f'<a class="card" href="products-{c["slug"]}.html"><img class="cimg" src="assets/img/{CIMG[c["slug"]]}" alt="" loading="lazy"><span class="tag">{E(c["group"])}</span><h3>{E(c["name"])}</h3><p>{E(c["summary"])}</p><span class="more">{sum(len(t["rows"]) for t in c["tables"])}개 품목 →</span></a>'
         for c in CATEGORIES
     )
     body = f"""
-<section class="phead"><div class="wrap"><p class="eyebrow">Products</p><h1>제품</h1><p class="lead">브랜드와 제품군별로 정리했습니다. 용도로 찾으시려면 <a href="industries.html">용도별 찾기</a>를 이용해 주세요.</p></div></section>
+<section class="phead" style="background-image:var(--shade),url(assets/img/drums.jpg)"><div class="wrap"><p class="eyebrow">Products</p><h1>제품</h1><p class="lead">브랜드와 제품군별로 정리했습니다. 용도로 찾으시려면 <a href="industries.html">용도별 찾기</a>를 이용해 주세요.</p></div></section>
 <section class="sec"><div class="wrap"><div class="cards">{cats}</div></div></section>
 {cta()}
 """
@@ -222,7 +260,7 @@ def industries():
         for n, d, slugs in INDUSTRIES
     )
     body = f"""
-<section class="phead"><div class="wrap"><p class="eyebrow">Industries</p><h1>용도별 찾기</h1><p class="lead">고객사의 산업과 공정에 맞는 제품군을 바로 찾아보세요.</p></div></section>
+<section class="phead" style="background-image:var(--shade),url(assets/img/warehouse-2.jpg)"><div class="wrap"><p class="eyebrow">Industries</p><h1>용도별 찾기</h1><p class="lead">고객사의 산업과 공정에 맞는 제품군을 바로 찾아보세요.</p></div></section>
 <section class="sec"><div class="wrap"><div class="g2">{items}</div></div></section>
 {cta()}
 """
@@ -232,7 +270,7 @@ def industries():
 def contact():
     opts = "".join(f"<option>{E(c['name'])}</option>" for c in CATEGORIES)
     body = f"""
-<section class="phead"><div class="wrap"><p class="eyebrow">Contact</p><h1>문의하기</h1><p class="lead">자료 요청, 견적, 기술 상담 모두 이곳에서 받습니다. 영업일 기준 하루 안에 담당자가 연락드립니다.</p></div></section>
+<section class="phead" style="background-image:var(--shade),url(assets/img/aerial-1.jpg)"><div class="wrap"><p class="eyebrow">Contact</p><h1>문의하기</h1><p class="lead">자료 요청, 견적, 기술 상담 모두 이곳에서 받습니다. 영업일 기준 하루 안에 담당자가 연락드립니다.</p></div></section>
 <section class="sec"><div class="wrap g2c">
   <form class="form" id="f" onsubmit="return send(event)">
     <label>문의 종류<select name="type"><option>MSDS·TDS·성적서 요청</option><option>견적 요청</option><option>기술 상담</option><option>기타</option></select></label>
