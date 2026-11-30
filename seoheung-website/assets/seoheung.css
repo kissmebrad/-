@@ -1,6 +1,6 @@
 /* 서흥유화 색: 짙은 남색 + 용탕(쇳물) 주황 */
 :root{--navy:#14243a;--navy2:#1f3654;--teal:#c2410c;--teal2:#fff1e6;--hot:#f59e42}
-body.lang-zh{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif}
+body.lang-zh{word-break:normal;overflow-wrap:anywhere;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif}
 body.lang-en{font-family:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;word-break:normal}
 .draft{background:#fde68a;color:#5b3b00;text-align:center;font-size:.85rem;padding:6px 16px;font-weight:500}
 .logo .mark{background:linear-gradient(135deg,var(--navy),#7c2d12);color:var(--hot);font-size:15px;letter-spacing:.04em}
