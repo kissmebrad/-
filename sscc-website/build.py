@@ -15,7 +15,8 @@ from products_ko import CATEGORIES, INDUSTRIES  # noqa: E402
 
 CIMG = {'saehan': 'line-1.jpg', 'dow': 'drums.jpg', 'carbon': 'warehouse-2.jpg', 'afcona': 'lab.jpg', 'polybutene': 'aerial-1.jpg', 'chemicals': 'warehouse-1.jpg'}
 
-OUT = os.path.join(ROOT, "site")
+STAGING = "--staging" in sys.argv  # /test 미리보기용: 검색 제외
+OUT = os.path.join(ROOT, "site-staging" if STAGING else "site")
 E = html.escape
 
 COMPANY = {
@@ -68,7 +69,7 @@ def page(fname, title, body, desc, active=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
-<meta name="description" content="{E(desc)}">
+<meta name="description" content="{E(desc)}">{'<meta name="robots" content="noindex, nofollow">' if STAGING else ''}
 <meta property="og:site_name" content="새한실리켐">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
@@ -315,6 +316,9 @@ def main():
     for name, content in pages.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
             fh.write(content)
+    if STAGING:
+        print(f"{len(pages)} pages -> {OUT} (staging, noindex)")
+        return
     urls = "".join(f"<url><loc>https://www.sscc.kr/{n if n != 'index.html' else ''}</loc></url>" for n in pages)
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
