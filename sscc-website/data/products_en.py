@@ -265,7 +265,7 @@ CATEGORIES = [
             {"title": "Stocked products",
              "cols": ["Product", "Maker / origin", "Packaging"],
              "rows": [
-                 ["Caustic soda (pearl 99%)", "-", "25 kg bag"], ["Caustic soda (flake 98%)", "-", "25 kg bag"],
+                 ["Caustic soda (pearl 99%)", "Formosa (Taiwan)", "25 kg bag"], ["Caustic soda (flake 98%)", "Formosa / China", "25 kg bag"],
                  ["Potassium permanganate (99%)", "China", "25 kg, 50 kg can"], ["Glycerin (USP 99.5%)", "Aekyung / Musimmas", "250 kg drum"],
                  ["Citric acid (monohydrate, anhydrous)", "RZBC", "25 kg bag"], ["Sodium citrate", "RZBC", "25 kg bag"],
                  ["Sodium gluconate (food grade)", "China", "25 kg bag"], ["White petrolatum", "Jell Pharmaceuticals (India)", "170 kg drum"],
