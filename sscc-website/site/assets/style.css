@@ -157,7 +157,7 @@ td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
 .ticks li{padding-left:26px;position:relative;margin-bottom:6px}
 .ticks li:before{content:"";position:absolute;left:0;top:.55em;width:14px;height:8px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
 .logos{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px}
-.logos img{height:54px;width:auto;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px}
+.logos img{height:60px;width:110px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 10px}
 .txtlogo{height:54px;display:grid;place-items:center;padding:0 16px;border:1px solid var(--line);border-radius:8px;font-weight:700;letter-spacing:.08em;color:var(--navy);font-size:.85rem}
 .gallery{background:var(--navy);padding:0}
 .gtrack{display:grid;grid-template-columns:repeat(4,1fr)}
