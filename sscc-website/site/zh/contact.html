@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联系我们 | Saehan Silichem</title>
+<meta name="description" content="联系 Saehan Silichem 索取 SDS/TDS、报价、技术支持或洽谈韩国代理合作。">
+<link rel="alternate" hreflang="ko" href="https://www.sscc.kr/contact.html"><link rel="alternate" hreflang="en" href="https://www.sscc.kr/en/contact.html"><link rel="alternate" hreflang="zh-Hans" href="https://www.sscc.kr/zh/contact.html">
+<meta property="og:site_name" content="Saehan Silichem">
+<meta property="og:title" content="联系我们 | Saehan Silichem">
+<meta property="og:description" content="联系 Saehan Silichem 索取 SDS/TDS、报价、技术支持或洽谈韩国代理合作。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.sscc.kr/assets/img/aerial-main.jpg">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Saehan Silichem"><img src="../assets/img/logo-saehan.png" alt="Saehan Silichem Co., Ltd. Since 1973" width="185" height="32"></a>
+    <button class="menu" aria-label="Menu" aria-expanded="false" onclick="document.body.classList.toggle('open');this.setAttribute('aria-expanded',document.body.classList.contains('open'))">菜单</button>
+    <nav class="nav"><a href="about.html">公司简介</a><a href="products.html">产品</a><a href="industries.html">应用领域</a><a href="contact.html" class=on aria-current=page>联系我们</a><span class="lang"><a href="../contact.html" hreflang="ko">KR</a><a href="../en/contact.html" hreflang="en">EN</a><a href="../zh/contact.html" hreflang="zh-Hans" class=on>中文</a></span></nav>
+  </div>
+</header>
+<main>
+
+<section class="phead" style="background-image:var(--shade),url(../assets/img/aerial-1.jpg)"><div class="wrap"><p class="eyebrow">Contact</p><h1>联系我们</h1><p class="lead">资料索取、报价、技术咨询及合作提案均可在此提交。我们将在一个工作日内回复。</p></div></section>
+<section class="sec"><div class="wrap g2c">
+  <form class="form" id="f" onsubmit="return send(event)">
+    <label>咨询类型<select name="type"><option>索取 SDS / TDS / COA</option><option>询价</option><option>技术支持</option><option>韩国代理合作</option><option>其他</option></select></label>
+    <label>产品系列<select name="cat"><option>不确定</option><option>Saehan 消泡剂与脱模剂</option><option>陶氏有机硅</option><option>炭黑</option><option>涂料与油墨助剂</option><option>聚丁烯</option><option>工业化学品</option></select></label>
+    <label>产品名称或用途<input name="product" required placeholder="例：LUCKY 105A、废水处理用消泡剂"></label>
+    <div class="row2"><label>公司名称<input name="company" required></label><label>联系人<input name="person" required></label></div>
+    <div class="row2"><label>电话<input name="phone" type="tel" required></label><label>电子邮箱<input name="email" type="email" required></label></div>
+    <label>内容<textarea name="msg" rows="5"></textarea></label>
+    <label class="agree"><input type="checkbox" required> 我同意 Saehan Silichem 为回复本次咨询收集公司名称、联系人、电话和邮箱（保存一年）。</label>
+    <button class="btn" type="submit">提交咨询</button>
+    <p class="small">咨询内容不会公开，仅发送给我们的销售团队。</p>
+  </form>
+  <div class="info">
+    <h3>总部及工厂</h3><p>韩国京畿道始兴市西海岸路208号（始华国家产业园区）<br><span class="small">208, Seohaean-ro, Siheung-si, Gyeonggi-do 15087, Korea</span></p>
+    <h3>联系方式</h3><p>Tel <a href="tel:+82-31-433-1313">+82-31-433-1313</a><br>Fax +82-31-433-1855<br><a href="mailto:info@sscc.kr">info@sscc.kr</a></p>
+    <h3>地图</h3><p><a href="https://www.google.com/maps/search/208+Seohaean-ro+Siheung-si" target="_blank" rel="noopener">在 Google 地图中查看</a></p>
+  </div>
+</div></section>
+<script>
+function send(e){e.preventDefault();const f=new FormData(document.getElementById('f'));
+const L={type:"咨询类型",cat:"产品系列",product:"产品名称或用途",company:"公司名称",person:"联系人",phone:"电话",email:"电子邮箱"};
+const t=`[网站咨询] ${f.get('type')} - ${f.get('company')}`;
+let b='';for(const k in L)b+=L[k]+': '+f.get(k)+'\n';b+='\n'+f.get('msg');
+location.href='mailto:info@sscc.kr?subject='+encodeURIComponent(t)+'&body='+encodeURIComponent(b);return false}
+</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><b>Saehan Silichem Co., Ltd.</b><br>새한실리켐(주)</div>
+    <div>韩国京畿道始兴市西海岸路208号（始华国家产业园区）<br>Tel +82-31-433-1313 · Fax +82-31-433-1855<br><a href="mailto:info@sscc.kr">info@sscc.kr</a></div>
+    <div class="small">© 1973–2026 Saehan Silichem. All rights reserved.</div>
+  </div>
+</footer>
+</body>
+</html>
