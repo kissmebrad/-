@@ -34,6 +34,44 @@ FONTS = {
 HTML_LANG = {"ko": "ko", "en": "en", "zh": "zh-Hans"}
 
 
+# 기타 화학제품(기존 page 372 그림표)의 원산지 표기 번역
+ORIGIN = {
+    "en": {"중국": "China", "한국": "Korea", "국산": "Korea", "일본": "Japan", "미국": "USA", "대만": "Taiwan", "태국": "Thailand",
+           "독일": "Germany", "프랑스": "France", "유럽": "Europe", "인도네시아": "Indonesia", "인도": "India", "말레이시아": "Malaysia",
+           "호주": "Australia", "네덜란드": "Netherlands", "이스라엘": "Israel", "이탈리아": "Italy", "칠레": "Chile", "스페인": "Spain",
+           "캐나다": "Canada", "영국": "UK", "벨기에": "Belgium", "카자흐스탄": "Kazakhstan", "이란": "Iran", "중동": "Middle East",
+           "수입": "Imported", "유니드": "Unid", "백광": "Baekkwang", "한국LG": "LG (Korea)", "한화": "Hanwha", "보락": "Bolak"},
+    "zh": {"중국": "中国", "한국": "韩国", "국산": "韩国", "일본": "日本", "미국": "美国", "대만": "台湾", "태국": "泰国",
+           "독일": "德国", "프랑스": "法国", "유럽": "欧洲", "인도네시아": "印度尼西亚", "인도": "印度", "말레이시아": "马来西亚",
+           "호주": "澳大利亚", "네덜란드": "荷兰", "이스라엘": "以色列", "이탈리아": "意大利", "칠레": "智利", "스페인": "西班牙",
+           "캐나다": "加拿大", "영국": "英国", "벨기에": "比利时", "카자흐스탄": "哈萨克斯坦", "이란": "伊朗", "중동": "中东",
+           "수입": "进口", "유니드": "Unid", "백광": "白光", "한국LG": "LG（韩国）", "한화": "韩华", "보락": "宝乐"},
+}
+OTHER_T = {"ko": ("기타 화학제품", ["제품명", "영문명", "원산지·메이커", "용도", "포장 단위"]),
+           "en": ("Other chemicals", ["Product", "Origin / maker", "Packaging"]),
+           "zh": ("其他化工产品", ["产品", "产地/生产商", "包装"])}
+
+
+def extend_cat(lang, x):
+    import dl_products, other_chemicals as oc
+    if x["slug"] == "polybutene":
+        return dl_products.category(lang, x)
+    if x["slug"] == "chemicals":
+        x = dict(x)
+        title, cols = OTHER_T[lang]
+        if lang == "ko":
+            rows = [[k, e, o, u, p] for k, e, o, u, p in oc.ROWS]
+        else:
+            tr = ORIGIN[lang]
+            def org(o):
+                return (", " if lang == "en" else "、").join(tr.get(w.strip(), w.strip()) for w in o.split(",") if w.strip())
+            tank = {"en": "tank lorry", "zh": "槽车"}[lang]
+            rows = [[e, org(o), p.replace("탱크운송", tank)] for k, e, o, u, p in oc.ROWS]
+        note = {"ko": oc.NOTE_KO, "en": oc.NOTE_EN, "zh": oc.NOTE_ZH}[lang]
+        x["tables"] = list(x["tables"]) + [{"title": title, "desc": note, "cols": cols, "rows": rows}]
+    return x
+
+
 class Ctx:
     def __init__(self, lang, sub):
         self.lang, self.sub = lang, sub
@@ -42,7 +80,8 @@ class Ctx:
         m = importlib.import_module(f"products_{lang}")
         # 다우 등 대리점 브랜드를 앞에, 새한 제조품은 그 뒤에 둡니다 (2026-12-01 Brad: 다우 관계상 제조 강조 자제)
         order = ["dow", "carbon", "afcona", "polybutene", "saehan", "chemicals"]
-        self.CATS = sorted(m.CATEGORIES, key=lambda x: order.index(x["slug"]))
+        cats = sorted(m.CATEGORIES, key=lambda x: order.index(x["slug"]))
+        self.CATS = [extend_cat(lang, x) for x in cats]
         self.INDS = m.INDUSTRIES
 
 
