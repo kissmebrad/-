@@ -246,8 +246,9 @@ CATEGORIES = [
         ],
     },
     {
-        "slug": "polybutene", "group": "DL Chemical", "name": "Polybutene",
-        "summary": "A DL Chemical (formerly Daelim) polybutene distributor since 2018. Colorless, odorless and non-toxic, stable to light and heat, with a narrow molecular weight distribution for consistent quality.",
+        "slug": "polybutene", "group": "DL Chemical", "name": "Polybutene & EPO",
+        "summary": "A DL Chemical (formerly Daelim) polybutene distributor since 2018. Colorless, odorless and non-toxic, stable to light and heat, with a narrow molecular weight distribution for consistent quality. We also supply DL Chemical EPO.",
+        "intro": ["Contact us for EPO grades and specifications."],
         "tables": [
             {"title": "Grades",
              "cols": ["Product", "Molecular weight", "Viscosity (cSt @100°C)"],

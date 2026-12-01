@@ -220,8 +220,9 @@ CATEGORIES = [
         ],
     },
     {
-        "slug": "polybutene", "group": "DL Chemical", "name": "聚丁烯",
-        "summary": "自2018年起担任 DL Chemical（原大林）聚丁烯代理商。无色、无味、无毒，耐光耐热，分子量分布窄，品质均一。",
+        "slug": "polybutene", "group": "DL Chemical", "name": "聚丁烯及 EPO",
+        "summary": "自2018年起担任 DL Chemical（原大林）聚丁烯代理商。无色、无味、无毒，耐光耐热，分子量分布窄，品质均一。同时供应 DL Chemical EPO。",
+        "intro": ["如需 EPO 牌号及规格资料，请联系我们。"],
         "tables": [
             {"title": "牌号", "cols": ["产品", "分子量", "黏度（cSt @100°C）"],
              "rows": [

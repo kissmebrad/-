@@ -40,7 +40,10 @@ class Ctx:
         self.P = "../" if sub else ""          # path back to site root
         self.T = importlib.import_module(f"i18n_{lang}").T
         m = importlib.import_module(f"products_{lang}")
-        self.CATS, self.INDS = m.CATEGORIES, m.INDUSTRIES
+        # 다우 등 대리점 브랜드를 앞에, 새한 제조품은 그 뒤에 둡니다 (2026-12-01 Brad: 다우 관계상 제조 강조 자제)
+        order = ["dow", "carbon", "afcona", "polybutene", "saehan", "chemicals"]
+        self.CATS = sorted(m.CATEGORIES, key=lambda x: order.index(x["slug"]))
+        self.INDS = m.INDUSTRIES
 
 
 def page(c, fname, title, body, desc, active=None):
