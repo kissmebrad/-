@@ -24,8 +24,8 @@ OUT = os.path.join(ROOT, "site-staging" if STAGING else "site")
 E = html.escape
 LANGS = [("ko", ""), ("en", "en/"), ("zh", "zh/")]
 LANG_LABEL = {"ko": "KR", "en": "EN", "zh": "中文"}
-CIMG = {"saehan": "yard.jpg", "dow": "drums.jpg", "carbon": "warehouse-2.jpg",
-        "afcona": "lab.jpg", "polybutene": "aerial-1.jpg", "chemicals": "warehouse-1.jpg"}
+CIMG = {"saehan": "lucky105a.jpg", "dow": "drums-blue.jpg", "carbon": "wh-carbon.jpg",
+        "afcona": "ibc.jpg", "polybutene": "drums-mixed.jpg", "chemicals": "wh-bags.jpg"}
 FONTS = {
     "ko": "Noto+Sans+KR:wght@400;500;700",
     "en": "Noto+Sans:wght@400;500;700",
@@ -169,7 +169,7 @@ def index(c):
     cats = "".join(card(c, x, T["view"]) for x in c.CATS)
     stats = "".join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a, b in H["stats"])
     blocks = ""
-    imgs = [("aerial-2.jpg", ""), ("lab.jpg", " rev"), ("drums.jpg", "")]
+    imgs = [("aerial-2.jpg", ""), ("lab-room.jpg", " rev"), ("drums-blue.jpg", "")]
     for (img, rev), b in zip(imgs, H["blocks"]):
         extra = ticks(b["ticks"]) if b.get("ticks") else (
             f'<div class="logos"><img src="{P}assets/img/logo-dow.png" alt="Dow"><img src="{P}assets/img/logo-carbon.png" alt="Birla Carbon">'
@@ -178,7 +178,7 @@ def index(c):
                    f'<div class="splittxt"><h3>{E(b["h"])}</h3><p>{E(b["p"])}</p>{extra}</div></div>')
     gal = "".join(
         f'<figure><img src="{P}assets/img/{img}" alt="{E(cap)}" loading="lazy"><figcaption>{E(cap)}</figcaption></figure>'
-        for img, cap in zip(["aerial-1.jpg", "warehouse-1.jpg", "yard.jpg", "warehouse-2.jpg"], H["gallery"])
+        for img, cap in zip(["aerial-1.jpg", "front.jpg", "courtyard.jpg", "lab-room.jpg", "wh-ibc.jpg", "drums-blue.jpg", "wh-bags.jpg", "ibc.jpg"], H["gallery"])
     )
     body = f"""
 <section class="hero" style="background-image:var(--shade),url({P}assets/img/aerial-main.jpg)"><div class="wrap">
@@ -212,11 +212,11 @@ def about(c):
     greet = "".join(f"<p>{E(p)}</p>" for p in A["greeting"])
     figs = "".join(
         f'<figure><img src="{P}assets/img/{img}" alt="{E(cap)}" loading="lazy"><figcaption>{E(cap)}</figcaption></figure>'
-        for img, cap in zip(["aerial-main.jpg", "yard.jpg", "warehouse-1.jpg", "drums.jpg"], A["facilities"])
+        for img, cap in zip(["aerial-main.jpg", "front.jpg", "courtyard.jpg", "lab-room.jpg", "wh-ibc.jpg", "drums-loading.jpg", "lucky105a.jpg"], A["facilities"])
     )
     chips = "".join(f"<li>{E(x)}</li>" for x in A["certs"])
     body = f"""
-{phead(c, "aerial-2.jpg", "About", A["h1"])}
+{phead(c, "front.jpg", "About", A["h1"])}
 <section class="sec"><div class="wrap narrow">
   <h2 class="h">{E(A['greet_h'])}</h2>
   {greet}
@@ -271,7 +271,7 @@ def products(c):
     T = c.T
     cats = "".join(card(c, x, T["items"].format(n=sum(len(t["rows"]) for t in x["tables"]))) for x in c.CATS)
     body = f"""
-{phead(c, "drums.jpg", "Products", T["prod"]["h1"], T["prod"]["lead"])}
+{phead(c, "wh-ibc.jpg", "Products", T["prod"]["h1"], T["prod"]["lead"])}
 <section class="sec"><div class="wrap"><div class="cards">{cats}</div></div></section>
 {cta(c)}
 """
@@ -288,7 +288,7 @@ def industries(c):
         for n, d, slugs in c.INDS
     )
     body = f"""
-{phead(c, "warehouse-2.jpg", "Industries", T["ind"]["h1"], E(T["ind"]["lead"]))}
+{phead(c, "wh-bags2.jpg", "Industries", T["ind"]["h1"], E(T["ind"]["lead"]))}
 <section class="sec"><div class="wrap"><div class="g2">{items}</div></div></section>
 {cta(c)}
 """

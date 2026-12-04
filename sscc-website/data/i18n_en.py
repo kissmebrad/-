@@ -32,7 +32,7 @@ T = {
             {"h": "A long-term partner for global brands", "alt": "Silicone drums stored in the logistics center",
              "p": "Since becoming a Dow Corning (now Dow) distributor in 1996, we have built long partnerships with Birla Carbon, Afcona and DL Chemical. We combine the maker's technical support with local stock and service. We welcome new principals looking for a reliable partner in Korea."},
         ],
-        "gallery": ["Sihwa plant", "Logistics center", "Ready for shipment", "Stock on hand"],
+        "gallery": ["Sihwa plant", "Head office entrance", "Plant yard and shipping area", "R&D lab", "Logistics center", "Drum stock", "Powder stock", "IBCs and cans ready to ship"],
         "cats": "Product lines",
     },
     "about": {
@@ -44,7 +44,7 @@ T = {
             "We aim to be second to none in quality, price and service, and to keep growing with our customers and partners for the next 50 years.",
         ],
         "sign": "All of us at Saehan Silichem",
-        "fac_h": "Facilities", "facilities": ["Sihwa plant and logistics center", "Ready for shipment", "Logistics center", "Drum and hazardous materials storage"],
+        "fac_h": "Facilities", "facilities": ["Sihwa plant and logistics center", "Head office entrance", "Plant yard and shipping area", "R&D lab", "Stock in the logistics center", "Container loading", "Ready for shipment"],
         "hist_h": "History",
         "history": [
             ("2020", ["Acquired a 10,900 m² site for the third logistics center in Sihwa MTV"]),
