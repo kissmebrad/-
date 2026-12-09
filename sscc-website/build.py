@@ -343,6 +343,11 @@ def build_lang(lang, sub):
     }
     for x in c.CATS:
         pages[f'products-{x["slug"]}.html'] = category(c, x)
+    if STAGING and lang == "ko":
+        # 비교용: 메인 상단에 three.js 3D 장면을 넣은 버전 (/test/index-3d.html)
+        h = pages["index.html"].replace('<section class="hero"', f'<section class="hero h3d" data-three="{c.P}assets/vendor/three.module.min.js"', 1)
+        h = h.replace("</body>", f'<script src="{c.P}assets/hero3d.js" defer></script>\n</body>', 1)
+        pages["index-3d.html"] = h
     for name, content in pages.items():
         with open(os.path.join(out, name), "w", encoding="utf-8") as fh:
             fh.write(content)

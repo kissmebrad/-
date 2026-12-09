@@ -185,3 +185,8 @@ td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
   .hero{padding:96px 0 84px}
   .gtrack img{height:180px}
 }
+/* 메인 상단 3D(비교용) */
+.hero.h3d{position:relative;overflow:hidden}
+.hero.h3d .wrap{position:relative;z-index:1}
+.h3dcanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity 1.2s;background:linear-gradient(90deg,transparent 35%,rgba(9,28,48,.55))}
+.hero.h3d-on .h3dcanvas{opacity:1}
