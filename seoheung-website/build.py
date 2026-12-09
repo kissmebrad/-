@@ -19,8 +19,9 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "data"))
 
-STAGING = "--staging" in sys.argv
-OUT = os.path.join(ROOT, "site-staging" if STAGING else "site")
+STAGING = "--staging" in sys.argv or "--3d" in sys.argv
+HERO3D = "--3d" in sys.argv  # 메인 상단 three.js 3D 비교판
+OUT = os.path.join(ROOT, "site-3d" if HERO3D else "site-staging" if STAGING else "site")
 DOMAIN = "https://www.shoiler.co.kr/"
 E = html.escape
 LANGS = [("ko", ""), ("en", "en/"), ("zh", "zh/")]
@@ -133,6 +134,7 @@ def index(c):
         f'<a class="card" href="products-{x["slug"]}.html"><span class="tag">{E(x["group"])}</span><h3>{E(x["name"])}</h3>'
         f'<p>{E(x["summary"])}</p><span class="more">{E(T["view"])}</span></a>' for x in T["cats"])
     probs = "".join(f'<a class="pill" href="solutions.html#{k}">{E(t)}</a>' for k, t, *_ in T["sol"]["problems"])
+    hero3d = f'<script defer src="{c.P}assets/hero3d.js"></script>' if HERO3D else ""
     svg = shot_svg().replace('id="l1"></text>', f'id="l1">{E(H["shot"][0])}</text>').replace('id="l2"></text>', f'id="l2">{E(H["shot"][1])}</text>')
     body = f"""
 <section class="hero sh"><div class="wrap herogrid">
@@ -142,7 +144,7 @@ def index(c):
     <p class="lead">{E(H['lead'])}</p>
     <div class="herobtn"><a class="btn" href="solutions.html">{E(H['btn1'])}</a><a class="btn ghost light" href="contact.html">{E(H['btn2'])}</a></div>
   </div>
-  <figure class="heroart">{svg}</figure>
+  <figure class="heroart">{svg}</figure>{hero3d}
 </div></section>
 <section class="stats"><div class="wrap sgrid">{stats}</div></section>
 <section class="sec"><div class="wrap">
@@ -336,7 +338,8 @@ def build_lang(lang, sub):
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
-    shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
+    skip = None if HERO3D else shutil.ignore_patterns("vendor", "hero3d.js")
+    shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"), ignore=skip)
     allp = []
     for lang, sub in LANGS:
         allp += build_lang(lang, sub)

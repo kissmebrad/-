@@ -45,3 +45,12 @@ body.lang-en{font-family:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-ser
 .flow span{color:var(--mute);font-size:.92rem}
 @media (max-width:900px){.herogrid{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){.flow{grid-template-columns:1fr}.hero.sh{padding:56px 0 48px}}
+
+/* 메인 상단 3D (assets/hero3d.js). 3D가 뜨기 전·저사양에서는 SVG 그대로 */
+.heroart{position:relative}
+.h3d{position:relative;width:100%;display:none}
+.h3d canvas{width:100%;height:100%;display:block}
+.heroart.is3d .h3d{display:block}
+.heroart.is3d .shot{display:none}
+.h3d-tag{position:absolute;left:0;top:0;white-space:nowrap;font-size:.8rem;color:#e6edf7;background:rgba(13,24,40,.78);border:1px solid rgba(245,158,66,.55);border-radius:999px;padding:3px 10px 3px 4px;pointer-events:none;margin:-14px 0 0 -10px;backdrop-filter:blur(2px)}
+.h3d-tag b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--hot);color:#14243a;font-size:.72rem;margin-right:6px}
